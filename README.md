@@ -28,7 +28,7 @@ I develop and maintain.
   <img src="https://img.shields.io/badge/Python-3.10--3.13-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
 </p>
 
-**要回答的问题：对冲频率该怎么选？**
+**期权动态对冲频率该怎么选？**
 
 期权动态对冲策略最重要的就是要决定「什么时候调仓」。调得勤，跟踪误差小但成本高；调得松，成本省下来
 但敞口放大。DeltaLab使用真实行情来回测各种期权结构在不同策略下的对冲结果，为日常动态对冲交易提供历史参考。
@@ -45,7 +45,7 @@ I develop and maintain.
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
 </p>
 
-**要回答的问题：模型说这只转债便宜，能信吗？**
+**转债的模型定价与可信度**
 
 - 定价引擎用 Crank–Nicolson 有限差分格式求解 PDE，完整处理赎回 / 回售 / 下修条款、分层票息
   与应计利息、含信用利差贴现的宽限期，输出 Δ / Γ / ν / Θ 与价值分解
