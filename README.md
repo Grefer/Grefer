@@ -10,12 +10,9 @@
 
 ## 🧭 About
 
-A quantitative finance practitioner. This account is mostly code and notes that accumulate
-from day-to-day research and trading work, along with a few personal open-source projects
-I develop and maintain.
+金融量化从业者，关注衍生品与可转债定价、动态对冲回测及量化研究工具。这里沉淀日常研究与交易中的代码与开源项目；长篇实证与工程笔记发在 [blog.grefer.cn](https://blog.grefer.cn)。
 
-> 我是一名金融量化从业者，这里主要记录日常研究与交易工作中沉淀下来的代码与笔记，
-> 此外开发并维护若干个人开源项目。
+<sub>Quantitative finance practitioner working on derivatives and convertible bond pricing, dynamic hedging backtests, and research tooling. Empirical and engineering notes are published at <a href="https://blog.grefer.cn">blog.grefer.cn</a>.</sub>
 
 ---
 
@@ -28,15 +25,11 @@ I develop and maintain.
   <img src="https://img.shields.io/badge/Python-3.10--3.13-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
 </p>
 
-**期权动态对冲频率该怎么选？**
+期权动态对冲的核心权衡在于「何时调仓」：调得勤，跟踪误差小但交易成本高；调得松，成本省下来但敞口放大。DeltaLab 基于真实行情回测各类期权结构在不同调仓规则下的损益与跟踪误差，为日常动态对冲提供历史参考。
 
-期权动态对冲策略最重要的就是要决定「什么时候调仓」。调得勤，跟踪误差小但成本高；调得松，成本省下来
-但敞口放大。DeltaLab使用真实行情来回测各种期权结构在不同策略下的对冲结果，为日常动态对冲交易提供历史参考。
-
-- 覆盖香草、累计 / 累沽、亚式、气囊、雪球等主流场外结构，奇异结构走蒙特卡洛路径模拟
-- 数据源（Wind / CSV）× 调仓规则（定时、价格区间、日波动率倍数）自由组合
-- **策略优选**：以「每日收盘」为固定基准，在近周至近年五档周期上严格连续回放，按增量收益 /
-  增量信噪比排名——并在各周期结论不一致时**主动提示**
+- **多结构覆盖**：支持香草、累计 / 累沽、亚式、气囊、雪球等主流场外结构，奇异结构走蒙特卡洛路径模拟
+- **灵活调仓组合**：数据源（Wind / CSV）× 调仓规则（定时、价格区间、日波动率倍数）自由组合
+- **多周期策略优选**：以「每日收盘」为固定基准，在近周至近年五档周期上严格连续回放，按增量收益 / 增量信噪比排名——并在各周期结论不一致时**主动提示**
 
 ### [CBLens](https://github.com/Grefer/CBLens) · A 股可转债定价与研究工作台
 
@@ -45,36 +38,23 @@ I develop and maintain.
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
 </p>
 
-**转债的模型定价与可信度**
+A 股可转债包含赎回、回售、下修等复杂博弈条款，且条款随公告动态变更。CBLens 将公告解析、条款回溯与 PDE 数值定价串联成可复现的桌面（GUI）与命令行（CLI）研究工作台。
 
-- 定价引擎用 Crank–Nicolson 有限差分格式求解 PDE，完整处理赎回 / 回售 / 下修条款、分层票息
-  与应计利息、含信用利差贴现的宽限期，输出 Δ / Γ / ν / Θ 与价值分解
-- 全市场并发批量定价与筛选；从公告中抽取条款变更事件回溯至条款库，保证估值口径与真实条款一致
-- **横截面检验的结论是否定的**：机会分的 Rank-IC ≈ 0（2025 年 −0.26），所以它被降级为复核
-  标记，不参与排序、不当买入信号。但同一个模型的**聚合中位偏差反而是有效的大类择时信号**
-  （与中证转债指数下季收益 Spearman ≈ −0.52）
-
-  [研究笔记](https://github.com/Grefer/CBLens/blob/main/docs/research/2026-06-score-ic-and-valuation-timing.md)
-  里写死了样本外预注册的复评时点与成功标准，不得事后修改；也记着一次「基于单一牛市证据改默认、
-  四年复测后回退」的教训。
-
----
-
-## ✍️ Writing
-
-研究笔记发在 [blog.grefer.cn](https://blog.grefer.cn)，偏实证与工程细节。
+- **PDE 定价引擎**：用 Crank–Nicolson 有限差分格式完整处理赎回 / 回售 / 下修条款、分层票息与应计利息、含信用利差贴现的宽限期，输出 Δ / Γ / ν / Θ 与价值分解
+- **公告解析与条款回溯**：支持 Wind / akshare / CSV 多源接入，自动抽取公告中的下修、强赎、回售等条款变更事件回溯至条款库，保证估值口径与真实条款一致
+- **批量筛选与单债钻取**：支持全市场并发批量定价与异常排查，以及单债隐含波动率反解、参数敏感性热力图与研究报告导出
 
 ---
 
 ## 🛠 Stack
 
 <p>
-  <img src="https://img.shields.io/badge/-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/-NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
-  <img src="https://img.shields.io/badge/-SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white" alt="SciPy" />
-  <img src="https://img.shields.io/badge/-pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas" />
-  <img src="https://img.shields.io/badge/-MATLAB-0076a8?style=for-the-badge&logo=mathworks&logoColor=white" alt="MATLAB" />
-  <img src="https://img.shields.io/badge/-Wind%20API-c8102e?style=for-the-badge" alt="Wind API" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white" alt="SciPy" />
+  <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas" />
+  <img src="https://img.shields.io/badge/MATLAB-0076a8?style=flat-square&logo=mathworks&logoColor=white" alt="MATLAB" />
+  <img src="https://img.shields.io/badge/Wind%20API-c8102e?style=flat-square" alt="Wind API" />
 </p>
 
 数值方法：蒙特卡洛路径模拟、有限差分 PDE 求解、希腊字母与价值分解、隐含波动率反解。
@@ -84,14 +64,26 @@ I develop and maintain.
 ## 📊 Stats
 
 <p align="center">
-  <img src="https://stats.grefer.cn/api?username=Grefer&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&card_width=445" alt="Grefer GitHub Stats" width="420" height="165" />
-  <img src="https://stats.grefer.cn/api/top-langs/?username=Grefer&layout=compact&theme=tokyonight&hide_border=true&langs_count=8&card_width=445" alt="Grefer Top Languages" width="420" height="165" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://stats.grefer.cn/api?username=Grefer&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&card_width=445" />
+    <source media="(prefers-color-scheme: light)" srcset="https://stats.grefer.cn/api?username=Grefer&show_icons=true&hide_border=true&count_private=true&card_width=445&bg_color=f6f8fa&title_color=0076a8&icon_color=0076a8&text_color=24292f" />
+    <img src="https://stats.grefer.cn/api?username=Grefer&show_icons=true&hide_border=true&count_private=true&card_width=445&bg_color=f6f8fa&title_color=0076a8&icon_color=0076a8&text_color=24292f" alt="Grefer GitHub Stats" width="420" height="165" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://stats.grefer.cn/api/top-langs/?username=Grefer&layout=compact&theme=tokyonight&hide_border=true&langs_count=8&card_width=445" />
+    <source media="(prefers-color-scheme: light)" srcset="https://stats.grefer.cn/api/top-langs/?username=Grefer&layout=compact&hide_border=true&langs_count=8&card_width=445&bg_color=f6f8fa&title_color=0076a8&text_color=24292f" />
+    <img src="https://stats.grefer.cn/api/top-langs/?username=Grefer&layout=compact&hide_border=true&langs_count=8&card_width=445&bg_color=f6f8fa&title_color=0076a8&text_color=24292f" alt="Grefer Top Languages" width="420" height="165" />
+  </picture>
 </p>
 
 <p align="center">
-  <img src="https://grefer-activity-graph.vercel.app/graph?username=Grefer&theme=tokyo-night&hide_border=true&area=true" alt="Grefer Activity Graph" width="806" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://grefer-activity-graph.vercel.app/graph?username=Grefer&theme=tokyo-night&hide_border=true&area=true" />
+    <source media="(prefers-color-scheme: light)" srcset="https://grefer-activity-graph.vercel.app/graph?username=Grefer&hide_border=true&area=true&bg_color=f6f8fa&title_color=0076a8&color=57606a&line=0076a8&point=24292f&area_color=0076a8" />
+    <img src="https://grefer-activity-graph.vercel.app/graph?username=Grefer&hide_border=true&area=true&bg_color=f6f8fa&title_color=0076a8&color=57606a&line=0076a8&point=24292f&area_color=0076a8" alt="Grefer Activity Graph" width="806" />
+  </picture>
 </p>
 
 <p align="center">
-  <sub>"Commit small, commit often." — 一次一个仓库，从 2019 年到现在。</sub>
+  <sub>Commit small, commit often.</sub>
 </p>
